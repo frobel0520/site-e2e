@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 import { runSiteBaseline, SYNTHETIC_PNG_1X1 } from '../../shared/baseline.js';
 
 const SITE_URL = 'https://media-craft.pages.dev/';
+// 首頁列出全部功能；圖片處理要直接開圖片工具才測得到。
+const IMAGE_TOOL_URL = `${SITE_URL}#image`;
 
 test.describe('media-craft', () => {
   test('passes public baseline and strict local CSP check', async ({ page }) => {
@@ -33,9 +35,9 @@ test.describe('media-craft', () => {
       }
     });
 
-    await page.goto(SITE_URL, { waitUntil: 'networkidle' });
+    await page.goto(IMAGE_TOOL_URL, { waitUntil: 'networkidle' });
 
-    const fileInput = page.locator('input[type="file"]').first();
+    const fileInput = page.locator('#file-picker');
     await expect(fileInput).toBeAttached();
 
     await fileInput.setInputFiles({
